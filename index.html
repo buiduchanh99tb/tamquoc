@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tam Quốc Diễn Nghĩa 1994</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,700;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: #7a5f28;
+    --ink: #1a1208;
+    --ink-mid: #2e2010;
+    --paper: #f5edd8;
+    --paper-dark: #e8d9b8;
+    --paper-deeper: #d9c89a;
+    --red: #8b2010;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 28px, rgba(180,140,60,0.04) 28px, rgba(180,140,60,0.04) 29px),
+      repeating-linear-gradient(90deg, transparent, transparent 28px, rgba(180,140,60,0.03) 28px, rgba(180,140,60,0.03) 29px);
+    pointer-events: none; z-index: 0;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    grid-template-rows: 100vh;
+    height: 100vh;
+    position: relative; z-index: 1;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    background: var(--ink);
+    color: var(--paper);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 100vh;
+  }
+  .sidebar-header {
+    padding: 1.2rem 1rem 0.8rem;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    flex-shrink: 0;
+  }
+  .badge {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+  .sidebar-title {
+    font-family: 'Noto Serif', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #fff;
+  }
+  .sidebar-title small {
+    display: block;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-size: 10px;
+    font-weight: 300;
+    color: rgba(201,168,76,0.7);
+    letter-spacing: 0.08em;
+    margin-top: 3px;
+  }
+  .sidebar-meta {
+    display: flex; gap: 12px;
+    margin-top: 8px;
+    font-size: 11px;
+    color: rgba(245,237,216,0.5);
+  }
+  .sidebar-meta strong { color: var(--gold); }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    flex-shrink: 0;
+    border-bottom: 1px solid rgba(201,168,76,0.12);
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 8px 4px;
+    font-size: 11.5px;
+    font-weight: 500;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: none;
+    border: none;
+    color: rgba(245,237,216,0.4);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.15s;
+    letter-spacing: 0.02em;
+  }
+  .tab-btn.active {
+    color: var(--gold-light);
+    border-bottom-color: var(--gold);
+    background: rgba(201,168,76,0.05);
+  }
+  .tab-btn:hover { color: var(--paper); }
+
+  /* Range */
+  .range-wrap {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 1rem;
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+    flex-shrink: 0;
+  }
+  .range-wrap label { font-size: 10px; color: rgba(245,237,216,0.35); white-space: nowrap; }
+  .range-wrap input[type=range] {
+    flex: 1; height: 3px;
+    -webkit-appearance: none; appearance: none;
+    background: rgba(201,168,76,0.2);
+    border-radius: 2px; outline: none;
+  }
+  .range-wrap input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--gold); cursor: pointer;
+  }
+  .range-wrap input[type=range]::-moz-range-thumb {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--gold); border: none; cursor: pointer;
+  }
+  .range-val {
+    font-size: 12px; font-weight: 600;
+    color: var(--gold); min-width: 24px; text-align: right;
+  }
+
+  /* Episode grid */
+  .ep-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 6px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    align-content: start;
+  }
+  .ep-list::-webkit-scrollbar { width: 3px; }
+  .ep-list::-webkit-scrollbar-track { background: transparent; }
+  .ep-list::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.25); border-radius: 2px; }
+
+  .ep-btn {
+    display: block;
+    text-align: center;
+    padding: 7px 2px;
+    font-size: 12px;
+    font-weight: 500;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    text-decoration: none;
+    border-radius: 4px;
+    background: rgba(255,255,255,0.04);
+    color: rgba(245,237,216,0.6);
+    border: 1px solid rgba(255,255,255,0.06);
+    cursor: pointer;
+    transition: all 0.13s;
+  }
+  .ep-btn:hover {
+    background: rgba(201,168,76,0.15);
+    color: var(--gold-light);
+    border-color: rgba(201,168,76,0.25);
+  }
+  .ep-btn.active {
+    background: var(--red);
+    color: #fff;
+    border-color: var(--red);
+    font-weight: 600;
+  }
+
+  /* ── MAIN ── */
+  .main {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+  }
+  .main-header {
+    padding: 0.9rem 1.4rem 0.75rem;
+    border-bottom: 1px solid var(--paper-deeper);
+    background: var(--paper);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .now-playing {
+    font-size: 12px;
+    color: var(--gold-dim);
+    letter-spacing: 0.04em;
+  }
+  .now-playing strong {
+    font-family: 'Noto Serif', serif;
+    font-size: 1rem;
+    color: var(--ink);
+    display: block;
+    margin-top: 2px;
+  }
+  .nav-btns { display: flex; gap: 6px; }
+  .nav-btn {
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 4px;
+    border: 1px solid var(--paper-deeper);
+    background: var(--paper-dark);
+    color: var(--ink-mid);
+    cursor: pointer;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    font-weight: 500;
+    transition: all 0.13s;
+    white-space: nowrap;
+  }
+  .nav-btn:hover { background: var(--ink); color: var(--gold-light); border-color: var(--ink); }
+  .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .nav-btn:disabled:hover { background: var(--paper-dark); color: var(--ink-mid); border-color: var(--paper-deeper); }
+
+  /* Player */
+  .player-wrap {
+    flex: 1;
+    background: #050301;
+    position: relative;
+  }
+  .player-wrap iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  /* Mobile */
+  @media (max-width: 680px) {
+    .layout {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto 1fr;
+      height: auto;
+    }
+    .sidebar {
+      height: auto;
+      max-height: 45vh;
+    }
+    .main { height: auto; }
+    .player-wrap { min-height: 55vw; }
+    .ep-list { grid-template-columns: repeat(6, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <span class="badge">Kiếm Hiệp Cổ Trang · CCTV 1994</span>
+      <div class="sidebar-title">
+        Tam Quốc Diễn Nghĩa
+        <small>Romance of the Three Kingdoms</small>
+      </div>
+      <div class="sidebar-meta">
+        <span><strong>84</strong> tập</span>
+        <span>⭐ <strong>4.2</strong>/5</span>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('tm')">🎙 Thuyết Minh</button>
+      <button class="tab-btn" onclick="switchTab('lt')">🔊 Lồng Tiếng</button>
+    </div>
+
+    <div class="range-wrap">
+      <label>Nhảy tập</label>
+      <input type="range" id="ep-range" min="1" max="84" value="1" step="1" oninput="jumpTo(+this.value)">
+      <span class="range-val" id="range-val">1</span>
+    </div>
+
+    <div class="ep-list" id="ep-list"></div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="main-header">
+      <div class="now-playing">
+        Đang xem
+        <strong id="now-title">Tập 1 — Thuyết Minh</strong>
+      </div>
+      <div class="nav-btns">
+        <button class="nav-btn" id="btn-prev" onclick="goPrev()" disabled>← Tập trước</button>
+        <button class="nav-btn" id="btn-next" onclick="goNext()">Tập sau →</button>
+      </div>
+    </div>
+
+    <div class="player-wrap">
+      <iframe id="player" src="" allowfullscreen allow="autoplay; fullscreen; picture-in-picture"></iframe>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const TM = {"1":"xwNfpmxvK","2":"x_JYNKLDv","3":"om-JQSW53_","4":"uq99pv6Sx","5":"UaeEdIGu_","6":"RwmBidZih","7":"HJHiIZyQ-","8":"IKpsUpkFN","9":"qMZ39ZDbA","10":"Iv4GeA5On","11":"nMzSkBmfq","12":"vf0k0iKf9","13":"wrWKfoeo5","14":"7Xlj8zMou","15":"xp5XbA-An","16":"rLWRrINx_","17":"_yin0MNpO","18":"WqF-3Qig9","19":"qyhHl_8SG","20":"3lTIPC2KM7","21":"dvMlDaCam","22":"JioZ3HXC1","23":"yt52RYHPF","24":"61b6au25vn","25":"Bmjrj5WYa","26":"6uKlRezuh","27":"rmKWPRBKs8","28":"qbBojJ8uE","29":"ldTZT-j0o","30":"iBG_nxaxf","31":"NoY16WKdo","32":"KLFN5lAMK","33":"EBMYm_Q9Wx","34":"obLsO5inx","35":"qjksXKC1D","36":"ltNLTmUR_","37":"jUtC_hUx9","38":"ZoWEIlXDp","39":"UIpdmgv5Z","40":"gWko7jZLc","41":"KBv9mOrFI0","42":"M174UMNHo","43":"oaJFsDqXY","44":"vlT6peMIl","45":"SDXlq42gS","46":"K2UqdVFJJ","47":"T0IErVokW","48":"U_dzBBfRg","49":"gahkIHQcYm","50":"IYgkheqc0","51":"Qj9cC3r0R","52":"t2XX5F5Lm","53":"IS4OCCFzT","54":"EashFA6b6","55":"ox3Yui8Ue","56":"f_hr5l_MW","57":"NbYONUhQh","58":"eb-g2NAKV","59":"ud3Nrdy-Z","60":"iQ4H19P2X","61":"NBh8YI6N7","62":"UAGARjpNX","63":"gkYvYnC79","64":"osyFxFRhL","65":"oOWb9ZRFC","66":"jrC_brx4z","67":"NOhVD9Qu5","68":"u0oO6j3tP","69":"auL4vlfP1","70":"7xd8taQZS","71":"Ic_n6qtLq","72":"ZyXUb1UAU","73":"I4tQu95fU","74":"89qfaSVMf","75":"FDYSSw20T","76":"vkEU1ooug","77":"2MqZ9GASS","78":"w7tegQiZY","79":"FYRxCdsSe","80":"EjCHU2-uD","81":"nmi648hKG","82":"eTwj37AQr","83":"RSzsesndA_","84":"TuMTlwVRK"};
+const LT = {"1":"Swx_jlVSo","2":"T67wLpkqT","3":"wrEPPHGc7","4":"pMcM8l8gQ","5":"WPjiavkXF","6":"ZBJ-Id3RU","7":"G6Rb8j-jr","8":"pc1dclDMa","9":"jp5rf4TMH","10":"AhcJLqWjV","11":"sBPG-0L-9","12":"cmXRllWWU","13":"zlQKMYdJ4","14":"g-rbmV8NU","15":"Omvlj8hGX","16":"to-EEjY40","17":"eecHwm7eHY","18":"gF-GLQgvA","19":"Xx7V0cQuO","20":"6f8zZI2Ni","21":"pQG0tF6Dw","22":"49Kkvw5M_","23":"643DlGNj4","24":"LZMBYolk6","25":"1P9BlTUMuW","26":"Gnn9xeELn","27":"aTpJAqb0A","28":"7p_dWE1eT","29":"IgYCR4F-a","30":"8nMnMd0Fc","31":"awKgsBIxV","32":"GSIQzLGi7","33":"i7aNelv-H","34":"gvMKnMH7C","35":"JkSkS99hJ","36":"6hO5qX4UM","37":"OWa8tbhfe","38":"iihhjGTw-","39":"8veH4pGwS","40":"Bcug2ndMz9","41":"e3CuaLpGi","42":"JF1Dp0H0M","43":"_oPJTpoaa","44":"o7vRIHUL89","45":"XqKatNY0D","46":"uhfqIuc3u","47":"EzrEJ8bCw","48":"5GrybbUlx","49":"0ktQ1Icj3","50":"wAX9P7pZJ","51":"kswmMxp_G","52":"PRd6YQGhr","53":"5laG673s1","54":"exIjkEqSQ","55":"E1xop3QhF","56":"JVjNdk7gU","57":"H2dF2SewM","58":"NBbnUpFduL","59":"_YuGAFHhx","60":"LirFaaLSx","61":"rvMQ5EWx_","62":"lbQlUNdk2","63":"IIyBYBwcN","64":"U32McAhfC","65":"WQnatlOZH","66":"o4_Mcs6K3","67":"y9tp95owW","68":"ETLg4wZ82","69":"VcgicT-PS","70":"TqBUuXpuU","71":"ldvqExO7m","72":"n9gdRmZXF","73":"ZaaeiMPYt","74":"lVInBWhQp","75":"UalOk_8UF","76":"HlHbqEZjD","77":"1__fG-nokx","78":"TMk3IFJn0","79":"iNa5PHenN","80":"e9yWUkIyB","81":"gXEvfWgbN","82":"MBasKHuPv","83":"KwEiaxCno","84":"Ti7_ff_Gr"};
+
+let curTab = 'tm', curEp = 1;
+const links = () => curTab === 'tm' ? TM : LT;
+const tabLabel = () => curTab === 'tm' ? 'Thuyết Minh' : 'Lồng Tiếng';
+
+function loadEp(ep) {
+  curEp = ep;
+  document.getElementById('player').src = 'https://clbphimxua.com/clbpx.html?v=' + links()[String(ep)];
+  document.getElementById('now-title').textContent = 'Tập ' + ep + ' — ' + tabLabel();
+  document.getElementById('ep-range').value = ep;
+  document.getElementById('range-val').textContent = ep;
+  document.querySelectorAll('.ep-btn').forEach((b, i) => b.classList.toggle('active', i + 1 === ep));
+  const el = document.getElementById('ep-' + ep);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  document.getElementById('btn-prev').disabled = ep <= 1;
+  document.getElementById('btn-next').disabled = ep >= 84;
+  const pct = ((ep - 1) / 83) * 100;
+  document.getElementById('ep-range').style.background =
+    `linear-gradient(90deg, #c9a84c ${pct}%, rgba(201,168,76,0.2) ${pct}%)`;
+}
+
+function buildList() {
+  const list = document.getElementById('ep-list');
+  list.innerHTML = '';
+  for (let i = 1; i <= 84; i++) {
+    const b = document.createElement('button');
+    b.className = 'ep-btn' + (i === curEp ? ' active' : '');
+    b.textContent = i;
+    b.id = 'ep-' + i;
+    b.onclick = () => loadEp(i);
+    list.appendChild(b);
+  }
+}
+
+function switchTab(tab) {
+  curTab = tab;
+  document.querySelectorAll('.tab-btn').forEach((b, i) =>
+    b.classList.toggle('active', (i === 0 && tab === 'tm') || (i === 1 && tab === 'lt')));
+  buildList();
+  loadEp(curEp);
+}
+
+function jumpTo(ep) { buildList(); loadEp(ep); }
+function goPrev() { if (curEp > 1) { curEp--; buildList(); loadEp(curEp); } }
+function goNext() { if (curEp < 84) { curEp++; buildList(); loadEp(curEp); } }
+
+buildList();
+loadEp(1);
+</script>
+</body>
+</html>
